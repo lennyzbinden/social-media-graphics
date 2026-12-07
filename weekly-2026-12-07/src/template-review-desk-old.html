@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* Google review template (desk). URL params: quote, name, role (optional). Needs hero-office-cga.jpg alongside. */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1080px;font-family:'Inter',sans-serif;overflow:hidden;position:relative;background:#111 url(hero-office-cga.jpg) -210px 0/1652px 930px no-repeat}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 48%,rgba(0,0,0,.55) 66%,rgba(0,0,0,.72) 100%)}
+.plaque{position:absolute;left:853px;transform:translateX(-50%);top:100px;background:#A02021;color:#F4ECE4;font-family:'Poppins';font-weight:600;font-size:25px;letter-spacing:3px;line-height:1.2;padding:17px 27px 17px;border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.5);text-align:center;border:1px solid rgba(255,255,255,.15)}
+.plaque .pd{width:54px;margin-left:auto;margin-right:auto;height:2px;background:rgba(242,225,215,.85);margin-top:9px}
+.panel{position:absolute;right:17px;top:262px;width:420px;height:618px;display:flex;flex-direction:column;justify-content:center;align-items:center;background:rgba(20,16,14,.35);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.18);border-top:6px solid #A02021;border-radius:20px;padding:41px 34px 17px;box-shadow:0 10px 30px rgba(0,0,0,.35);text-align:center}
+.stars{font-size:40px;letter-spacing:6px;color:#E8B53A;text-shadow:0 2px 8px rgba(0,0,0,.6);line-height:1}
+.qm{display:block;font-family:Georgia,serif;font-size:110px;line-height:.6;color:#C8302F;height:44px;margin-top:22px}
+.qm.qc{margin-top:30px;height:30px}
+.qt{font-style:italic;font-weight:500;font-size:29px;line-height:1.4;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.at{margin-top:26px;font-family:'Poppins';font-weight:700;font-size:24px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+.gr{margin-top:2px;font-size:18px;color:rgba(255,255,255,.75);letter-spacing:1px}
+.foot{position:absolute;left:0;right:0;bottom:0;height:150px;background:#fff;border-top:6px solid #A02021;display:flex;align-items:center;justify-content:center;text-align:center}
+.foot img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #A02021}
+.n{font-size:25px;font-weight:700;color:#333}.l{font-size:18px;color:#666;margin-top:3px}.c{font-size:20px;margin-top:5px;font-weight:600;color:#A02021}
+</style></head><body><div class="shade"></div>
+<div class="plaque">EXPERIENCE<br>MATTERS<div class="pd"></div></div>
+<div class="panel"><div class="stars">★★★★★</div><span class="qm">“</span>
+<div class="qt" id="qt"></div>
+<span class="qm qc">”</span><div class="at" id="at"></div><div class="gr">Google Review</div></div>
+<div class="foot"><div class="fx"><div class="n">Lenny Zbinden | Senior Real Estate Advisor | Redfin</div><div class="l">NV License S.0042232</div><div class="c">(702) 526-2713 | lennyzbindenrealtor.com</div></div></div>
+<script>
+const p=new URLSearchParams(location.search),q=document.getElementById('qt'),pn=document.querySelector('.panel');
+q.textContent=p.get('quote')||'Quote goes here.';
+const r=p.get('role');document.getElementById('at').textContent='\u2014 '+(p.get('name')||'Name')+(r?', '+r:'');
+const a=document.getElementById('at');a.style.whiteSpace='nowrap';let fa=24;while(fa>17&&a.scrollWidth>352){fa--;a.style.fontSize=fa+'px';}
+let s=29;q.style.fontSize=s+'px';
+while(s>18&&pn.scrollHeight>pn.clientHeight+2){s-=1;q.style.fontSize=s+'px';}
+</script></body></html>
